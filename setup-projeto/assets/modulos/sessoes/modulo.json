@@ -1,0 +1,4 @@
+{
+  "tipos": {"sessao": {"pasta": "sessoes", "exemplo": "`AAAA-MM-DD Título.md`", "descricao": "nota curta de fim de sessão relevante: o que foi feito, contradições, pendências"}},
+  "regras": ["Convenção de tempo: `_meta/hot.md` carrega SÓ o período corrente e cabe em 500 palavras. Ao fechar trabalho relevante, o CONCLUÍDO migra para `_meta/fechamentos.md` sob a semana correspondente (uma linha + wikilink). Fim de sessão relevante: nota curta em `sessoes/AAAA-MM-DD Título.md` + refresh do hot. Projetos têm hub `PRJ`; o hot aponta para o hub, não o repete."]
+}

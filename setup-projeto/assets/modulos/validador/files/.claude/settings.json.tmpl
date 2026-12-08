@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/skills/nota-vault/scripts/vault.py\" inicio --vault \"$CLAUDE_PROJECT_DIR/{%vault_dir%}\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/skills/nota-vault/scripts/vault.py\" hook --vault \"$CLAUDE_PROJECT_DIR/{%vault_dir%}\"",
+            "timeout": 20,
+            "statusMessage": "nota-vault: validando nota"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/skills/nota-vault/scripts/vault.py\" fim --vault \"$CLAUDE_PROJECT_DIR/{%vault_dir%}\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

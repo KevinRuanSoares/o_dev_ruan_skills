@@ -1,0 +1,5 @@
+{
+  "regras": [
+    "Toda criação ou edição de `.md` do vault passa pela skill `.claude/skills/nota-vault/SKILL.md`. Validador: `python3 -I .claude/skills/nota-vault/scripts/vault.py check \"{%vault%}pasta/Nota.md\"` (sem argumento valida tudo); `... index` regenera `_meta/index.md`. Hooks em `.claude/settings.json`: no início da sessão avisa se o hot está velho ou se há `_inbox` pendente; depois de cada Write/Edit em `.md` valida a nota e mantém index e log da nota nova (ERRO precisa ser corrigido no mesmo turno; aviso é pendência); no fim do turno, se nasceu nota ou mudou `DEC`/`PRJ` e o hot ficou para trás, pede o refresh do hot uma vez. As regras legíveis por máquina estão em `{%vault%}_meta/vault.json` (chaves `auto_index`, `auto_log`, `hot_lembrete`, `hot_dias`, `hot_gatilho` desligam ou ajustam a automação)."
+  ]
+}

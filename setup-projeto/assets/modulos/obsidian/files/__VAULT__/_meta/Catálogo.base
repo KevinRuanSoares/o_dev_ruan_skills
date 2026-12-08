@@ -1,0 +1,56 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("_meta/arquivo")'
+    - '!file.inFolder("_meta/templates")'
+views:
+  - type: table
+    name: Todas as notas
+    order:
+      - file.name
+      - note.type
+      - note.status
+      - note.updated
+      - note.summary
+    sort:
+      - property: file.folder
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Ativas por tipo
+    filters:
+      and:
+        - note.status == "ativo"
+    groupBy:
+      property: note.type
+      direction: ASC
+    order:
+      - file.name
+      - note.updated
+      - note.summary
+  - type: table
+    name: Decisões e projetos
+    filters:
+      or:
+        - note.type == "decisao"
+        - note.type == "projeto"
+    order:
+      - file.name
+      - note.status
+      - note.created
+      - note.summary
+    sort:
+      - property: note.created
+        direction: DESC
+  - type: table
+    name: Rascunhos e inbox
+    filters:
+      or:
+        - note.status == "rascunho"
+        - file.inFolder("_inbox")
+    order:
+      - file.name
+      - note.type
+      - note.updated
+      - note.summary

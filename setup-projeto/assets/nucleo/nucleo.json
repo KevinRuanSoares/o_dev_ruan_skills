@@ -1,0 +1,15 @@
+{
+  "tipos": {
+    "decisao":    {"pasta": "decisoes",   "prefixo": "^DEC \\d{4}-\\d{2} ", "exemplo": "`DEC AAAA-MM Título.md`", "campos": ["decisor", "supersedes"], "imutavel": true,
+                   "descricao": "por que algo foi decidido; imutável, uma nova decisão aponta `supersedes` para a antiga"},
+    "pesquisa":   {"pasta": "pesquisa",   "prefixo": "^ANL \\d{4}-\\d{2} ", "exemplo": "`ANL AAAA-MM Título.md` (+ `ANL ... - notas/`)", "campos": ["periodo", "fonte_dados"],
+                   "descricao": "pesquisas, análises e comparações, com as notas de apoio em subpasta"},
+    "guia":       {"pasta": "guias",      "exemplo": "título legível (`Como fazer deploy.md`)",
+                   "descricao": "como fazer X neste projeto: setup, deploy, convenções, rotinas"},
+    "referencia": {"pasta": "referencia", "exemplo": "título legível (`Arquitetura.md`, `Glossário.md`)",
+                   "descricao": "fatos estáveis: arquitetura, integrações, glossário, contratos de API"},
+    "projeto":    {"pasta": "projetos",   "prefixo": "^PRJ ", "exemplo": "`PRJ Título.md`", "campos": ["inicio", "fim", "meta"],
+                   "descricao": "trabalho com começo, fim e resultado; estado atual no topo, histórico embaixo"}
+  },
+  "regras": []
+}

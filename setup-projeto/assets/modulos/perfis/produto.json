@@ -1,0 +1,8 @@
+{
+  "tipos": {
+    "entrega":   {"pasta": "entregas",   "exemplo": "título legível (`Spec - Login social.md`)", "descricao": "specs, PRDs e planos de implementação de uma feature"},
+    "incidente": {"pasta": "incidentes", "prefixo": "^INC \\d{4}-\\d{2}-\\d{2} ", "exemplo": "`INC AAAA-MM-DD Título.md`", "campos": ["impacto", "causa_raiz"], "descricao": "post-mortems: o que quebrou, impacto, causa raiz, ações"},
+    "runbook":   {"pasta": "runbooks",   "exemplo": "título legível (`Rotacionar chave da API.md`)", "descricao": "procedimento operacional passo a passo, para rodar sob pressão"}
+  },
+  "regras": ["Decisão de arquitetura é `DEC` (formato ADR: contexto, decisão, porquê, consequências). Spec de feature é `entregas/`; depois de entregue, o que virou fato estável migra para `referencia/` e a spec vira `concluido`."]
+}

@@ -1,0 +1,9 @@
+{
+  "tipos": {
+    "cliente":  {"pasta": "clientes",  "exemplo": "`Empresa.md` (hub por cliente)", "campos": ["contato", "etapa"], "descricao": "um hub por cliente: estado atual no topo, histórico embaixo"},
+    "comercial":{"pasta": "comercial", "exemplo": "título legível (`Oferta X.md`, `Proposta (template).md`)", "descricao": "ofertas, propostas, contratos, preços"},
+    "conteudo": {"pasta": "conteudo",  "exemplo": "`Reel - Título.md`, `Post - Título.md`", "campos": ["plataforma", "formato", "publicado"], "descricao": "peças de conteúdo, calendário editorial, regras de roteiro"},
+    "pessoa":   {"pasta": "pessoas",   "exemplo": "nome simples", "campos": ["papel", "empresa"], "descricao": "quem é quem: contatos, parceiros, leads que viraram relação"}
+  },
+  "regras": ["Dados de clientes e leads: só o que é público e necessário. Nada de conversa privada copiada, nada de documento pessoal. Tag `cliente/<slug>` identifica notas de um cliente."]
+}

@@ -1,0 +1,53 @@
+---
+type: referencia
+status: ativo
+created: {%data%}
+updated: {%data%}
+tags: []
+aliases: [Modelos de nota, Templates]
+summary: "Modelos de cada tipo de nota. Copiar a seção do tipo ao criar; os arquivos `Template *.md` são os do plugin Templates do Obsidian."
+---
+
+# Templates por tipo de nota
+
+Regras gerais em `CLAUDE.md` na raiz do projeto. Os arquivos `Template *.md` nesta pasta são inseridos pelo plugin Templates do Obsidian (`Cmd+P` → Templates: Insert template); `{{date}}` e `{{title}}` são preenchidos pelo plugin.
+
+## Base (todo tipo)
+
+```markdown
+---
+type: guia | referencia | ...
+status: rascunho
+created: AAAA-MM-DD
+updated: AAAA-MM-DD
+tags: []
+aliases: []
+summary: ""
+---
+
+# Título
+
+{2 ou 3 frases de contexto que tornem a nota compreensível sozinha.}
+
+## Seções densas, sem seção vazia
+
+**Fontes:** caminho, URL ou "conversa Claude Code AAAA-MM-DD"
+```
+
+## decisao (`decisoes/DEC AAAA-MM Título.md`)
+
+Campos extras: `decisor`, `supersedes`. Corpo: contexto, **Decisão**, **Porquê** (bullets), **Consequências**, **Fontes**. Imutável: mudou, crie outra com `supersedes: "[[antiga]]"`.
+
+## pesquisa (`pesquisa/ANL AAAA-MM Título.md`)
+
+Campos extras: `periodo`, `fonte_dados`. Corpo: contexto, **Achados** (com número e fonte), **Implicações**, **Fontes**. Notas de apoio em `pesquisa/ANL AAAA-MM Título - notas/`.
+
+## projeto (`projetos/PRJ Título.md`)
+
+Campos extras: `inicio`, `fim`, `meta`. Corpo: o que é e por quê, **Estado atual** (atualizado a cada sessão), **Plano** (checklist), **Decisões e notas ligadas**, **Histórico** (`AAAA-MM-DD: evento`).
+
+## guia (`guias/Título.md`) e referencia (`referencia/Título.md`)
+
+Base acima. Guia responde "como fazer X aqui"; referência responde "como X é" (arquitetura, glossário, contratos).
+
+**Fontes:** skill setup-projeto.

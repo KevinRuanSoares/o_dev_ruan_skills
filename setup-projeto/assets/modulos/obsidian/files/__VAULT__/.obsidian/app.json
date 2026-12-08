@@ -1,0 +1,13 @@
+{
+  "attachmentFolderPath": "_meta/anexos",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "_inbox",
+  "alwaysUpdateLinks": true,
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "showUnsupportedFiles": true,
+  "promptDelete": true,
+  "showFrontmatter": true,
+  "readableLineLength": true,
+  "userIgnoreFilters": [".claude/", "node_modules/", ".venv/", "dist/", "build/"]
+}

@@ -1,0 +1,4 @@
+{
+  "regras": ["Obsidian abre em `{%vault%}` (ou na raiz, se o vault for a raiz). Anexos caem em `_meta/anexos/`, nota nova cai em `_inbox/`. `_meta/Catálogo.base` (plugin Bases) lista tudo pelo frontmatter; `_meta/index.md` é a versão em texto, lida pelos agentes.",
+             "Renomear ou mover nota: de preferência pelo próprio Obsidian, que atualiza os wikilinks sozinho. Fora dele: `git mv` (ou mover o arquivo) + reescrever os links + nome antigo em `aliases`."]
+}

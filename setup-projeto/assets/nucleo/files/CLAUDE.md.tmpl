@@ -1,0 +1,68 @@
+# {%nome%}: regras para Claude
+
+{%descricao%}
+
+Idioma: português do Brasil. Este arquivo tem as regras de trabalho; o conhecimento do projeto vive em `{%vault%}` (vault Obsidian, legível também como texto puro).
+
+## Contexto corrente
+
+Carregado sozinho em toda sessão (máximo 500 palavras, só o período corrente). Se estiver velho ou contradizer o que o usuário diz, pergunte antes de seguir.
+
+@{%vault%}_meta/hot.md
+
+## Como rodar e testar
+
+(preencher na sessão de setup a partir do que o projeto já tem: `package.json`, `Makefile`, `pyproject.toml`, README)
+
+- Instalar: `(preencher)`
+- Rodar: `(preencher)`
+- Testar: `(preencher)`
+
+## Quando usar o vault
+
+O vault só vale se for consultado e alimentado. Faça sem esperar pedido:
+
+- **Antes de propor ou decidir algo**: busque em `{%vault%}_meta/index.md` e com Grep (título e sinônimos) se já foi decidido, pesquisado ou tentado. Achou? Siga a nota ou diga explicitamente que vai contrariá-la.
+- **Decidiu algo com alternativa descartada** (biblioteca, arquitetura, formato, regra de negócio): vira `DEC`.
+- **Pesquisou ou comparou** opções, ferramentas, dados: vira `ANL`.
+- **Descobriu como fazer algo que não é óbvio** (comando, armadilha, passo de deploy, erro e solução): vira guia, ou entra no guia que já existe.
+- **Fato estável do projeto** (arquitetura, integração, glossário): vira referência.
+- **Trabalho com começo, fim e meta**: vira `PRJ`; o hot aponta para ele.
+- **Fim de um bloco de trabalho**: atualize `_meta/hot.md` (o que está em curso, próximo passo, o que espera alguém).
+- Na dúvida se vale registrar, pergunte em uma linha ("registro isso como DEC?"). O usuário disse "anota", "registra", "documenta"? Registre.
+
+## Documentação (`{%vault%}`)
+
+- `{%vault%}HOME.md`: entrada humana. `{%vault%}_meta/index.md`: catálogo, 1 linha por nota (LEIA antes de criar nota). `{%vault%}_meta/log.md`: append-only. `{%vault%}_meta/hot.md`: contexto corrente, importado acima.
+- `_inbox/`: captura do que ainda não tem lugar; sai na mesma sessão ou na seguinte. `_meta/arquivo/`: nota nunca é apagada, vem para cá com `status: arquivado`. `_meta/anexos/`: binários. `_meta/templates/`: modelo de cada tipo.
+- Pastas por tipo:
+
+{%tipos_tabela%}
+
+### Antes de criar nota
+
+1. Leia `_meta/index.md` e busque (Grep) pelo título e por sinônimos. Já existe nota equivalente? Atualize a existente; nunca crie variante. Nome novo é sinônimo? Adicione em `aliases`.
+2. Não escreva `[[wikilink]]` para nota que não existe. Sem lugar claro? `_inbox/`, nunca a raiz.
+
+### Ao escrever
+
+- Frontmatter obrigatório: `type, status, created, updated, tags, aliases, summary` (+ campos extras do tipo, tabela acima). Status: `rascunho | ativo | concluido | superado | arquivado`.
+- `summary` é o que aparece no index e é o que o próximo agente lê para decidir se abre a nota: uma frase concreta, com os termos que alguém buscaria.
+- Tags: 1 a 3, no formato `prefixo/valor`, prefixos {%tags_prefixos%}.
+- Nome do arquivo = título legível, único; datas em ISO. Sem `: / \ # ^ [ ] |`.
+- Nota autocontida: 2 ou 3 frases de contexto no início. Densa e curta, sem seção vazia. Mínimo {%min_links%} wikilink de saída e **Fontes** no fim (caminho, URL ou "conversa Claude Code AAAA-MM-DD").
+- Decisão mudou? Nova `DEC` com `supersedes: "[[antiga]]"`, antiga vira `superado`. Contradição com nota existente: `> [!warning] Contradição` e linha no log.
+- Pesquisa profunda: relatório em `pesquisa/ANL AAAA-MM Título.md`, notas dos pesquisadores em `pesquisa/ANL AAAA-MM Título - notas/`.
+- Glosar jargão na primeira vez.
+{%regras_extras%}
+
+### Depois de escrever (mesmo turno)
+
+{%depois_escrever%}
+
+## Regras invioláveis
+
+- Nunca commit, push ou deploy sem pedido explícito na mensagem.
+- Segredos (chaves, senhas, tokens) nunca entram em arquivo versionado nem em nota. Cite o nome da variável.
+- Nunca delete nota: `status: arquivado` e mova para `_meta/arquivo/`.
+- Dados pessoais de terceiros: só o público e necessário.

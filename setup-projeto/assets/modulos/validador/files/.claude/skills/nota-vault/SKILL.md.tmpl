@@ -1,0 +1,67 @@
+---
+name: nota-vault
+description: Criar, editar, mover ou arquivar qualquer nota .md da documentação deste projeto (vault Obsidian em `{%vault%}`), e consultar o vault antes de decidir. Use SEMPRE antes de escrever um .md ali; quando o usuário disser "anota", "registra", "documenta", "salva isso", "lembra disso"; quando na conversa surgir uma decisão com alternativa descartada, uma pesquisa ou comparação, ou uma descoberta não óbvia (comando, armadilha, erro e solução); e no fim de um bloco de trabalho, para atualizar o hot. Garante frontmatter, pasta e nome certos e wikilinks; index e log da nota nova saem sozinhos pelo hook.
+---
+
+# nota-vault: como nascer e viver uma nota em `{%vault%}`
+
+As regras completas estão em `CLAUDE.md` na raiz do projeto; a versão legível por máquina está em `{%vault%}_meta/vault.json`. Esta skill é o passo a passo. Três hooks em `.claude/settings.json` fazem a parte mecânica:
+
+- **início da sessão**: avisa se o `hot.md` está velho ou acima de 500 palavras, se há nota em `_inbox/`, e injeta o hot se o `CLAUDE.md` não o importa;
+- **depois de cada Write/Edit em `.md`**: valida a nota, regenera `_meta/index.md` e escreve a linha "criada" no `_meta/log.md` quando a nota nasce. ERRO: corrija antes de seguir;
+- **fim do turno**: se nasceu nota ou mudou `DEC`/`PRJ` e o hot ficou para trás, pede o refresh do hot (uma vez).
+
+## 0. Quando registrar
+
+| aconteceu na conversa | vira |
+|---|---|
+| decisão com alternativa descartada | `DEC` em `decisoes/` |
+| pesquisa, comparação, análise de dados | `ANL` em `pesquisa/` |
+| como fazer algo não óbvio, erro e solução | guia em `guias/` (ou entra no guia existente) |
+| fato estável: arquitetura, integração, glossário | `referencia/` |
+| trabalho com começo, fim e meta | `PRJ` em `projetos/` |
+| algo sem lugar claro | `_inbox/` |
+
+Antes de propor algo, busque no index se já foi decidido. Na dúvida se vale registrar, pergunte em uma linha.
+
+## 1. Antes de escrever
+
+1. O hot já veio no contexto (importado pelo `CLAUDE.md`). Se não veio, leia `{%vault%}_meta/hot.md`.
+2. Leia `{%vault%}_meta/index.md` e rode um Grep pelo título E por sinônimos. Existe nota equivalente? Atualize (e some o nome novo em `aliases`). Nunca crie variante.
+3. Escolha o tipo; ele define pasta e nome:
+
+{%tipos_tabela%}
+
+Sem lugar claro? `_inbox/`. Nunca a raiz. Caracteres proibidos no nome: `: / \ # ^ [ ] |`.
+
+## 2. Ao escrever
+
+- Modelo do tipo em `{%vault%}_meta/templates/Templates.md`. Frontmatter: `type, status, created, updated, tags, aliases, summary` + campos extras do tipo.
+- `summary`: uma frase concreta com os termos que alguém buscaria. É a linha do index e a do log; é por ela que o próximo agente decide abrir a nota.
+- Tags: 1 a 3, `prefixo/valor` com prefixos {%tags_prefixos%}.
+- 2 ou 3 frases de contexto no início. Mínimo {%min_links%} wikilink de saída, só para nota que existe.
+- Termine com **Fontes:** caminho, URL ou "conversa Claude Code AAAA-MM-DD".
+- Contradição com nota existente: `> [!warning] Contradição` e linha no log.
+- Nunca: segredo (só o nome da variável), dado pessoal além do público, material de terceiros copiado.
+
+## 3. Depois de escrever (mesmo turno)
+
+1. Linke a nota de `HOME.md`, de um hub ou de uma nota irmã.
+2. Index e log da nota nova: o hook faz. Não edite `_meta/index.md` à mão (ele é gerado; mude o `summary` da nota). Atualização relevante ou arquivamento: acrescente você a linha `- AAAA-MM-DD · atualizada|arquivada · [[Nota]] · 1 frase` no log.
+3. Validação manual, se precisar:
+   ```bash
+   python3 -I .claude/skills/nota-vault/scripts/vault.py check "{%vault%}pasta/Nota.md"
+   ```
+   ERRO bloqueia; aviso é pendência. Sem argumento, valida o vault inteiro.
+4. Mudou o que está em curso? Refresh de `_meta/hot.md` (Agora / Próximo passo / Em espera / Decisões a confirmar; máximo 500 palavras; só o período corrente; aponte para as notas com wikilink) e mude `updated:`.
+
+## 4. Mover, renomear, arquivar
+
+- De preferência pelo próprio Obsidian, que atualiza os wikilinks. Fora dele: `git mv` (ou mover o arquivo) + reescrever links + nome antigo em `aliases`.
+- Nunca apague nota: `status: arquivado` e mova para `_meta/arquivo/`. Rode `vault.py index` e acrescente a linha no log.
+
+## 5. O que o validador checa
+
+Sai com código 2 quando há ERRO: frontmatter faltando ou fora do schema, tipo desconhecido, tag fora da convenção, mais de 3 tags, tipo em pasta errada, prefixo errado, campo extra do tipo faltando, menos wikilinks que o mínimo, wikilink quebrado, nota fora do index, status arquivado fora de `_meta/arquivo/`. Avisos: sem Fontes, nota órfã, sem linha no log, hot acima de 500 palavras (e travessão, se `sem_travessao` estiver ligado no `vault.json`). Em `_inbox/` quase tudo vira aviso.
+
+Automação ajustável em `_meta/vault.json`: `auto_index`, `auto_log`, `hot_lembrete` (true/false), `hot_dias` (dias até o hot ser considerado velho), `hot_gatilho` (tipos cuja edição pede refresh do hot).
